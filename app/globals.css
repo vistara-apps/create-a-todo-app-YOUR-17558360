@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 240 5% 10%;
+    --text: 0 0% 95%;
+    --muted: 0 0% 70%;
+    --accent: 180 70% 50%;
+    --primary: 240 80% 60%;
+    --surface: 240 5% 15%;
+    --success: 120 60% 50%;
+    --warning: 45 90% 60%;
+    --danger: 0 70% 55%;
+  }
+  
+  body {
+    @apply bg-bg text-text;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-all duration-200 font-medium;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface/80 text-text px-4 py-2 rounded-md transition-all duration-200 border border-white/10;
+  }
+  
+  .btn-danger {
+    @apply bg-danger hover:bg-danger/90 text-white px-3 py-1.5 rounded-sm transition-all duration-200 text-sm;
+  }
+  
+  .card {
+    @apply bg-surface border border-white/10 rounded-lg p-6 shadow-card transition-all duration-200;
+  }
+  
+  .todo-item {
+    @apply bg-surface border border-white/10 rounded-md p-4 shadow-todo-item transition-all duration-200 hover:border-white/20;
+  }
+  
+  .todo-item.completed {
+    @apply opacity-60 border-success/30 bg-success/5;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-white/20 rounded-md px-3 py-2 text-text placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all duration-200;
+  }
+  
+  .checkbox {
+    @apply w-5 h-5 rounded border-2 border-white/20 bg-surface transition-all duration-200 cursor-pointer;
+  }
+  
+  .checkbox.checked {
+    @apply bg-success border-success;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
